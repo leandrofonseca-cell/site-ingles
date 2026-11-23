@@ -154,7 +154,7 @@ html,body{overflow-x:hidden;max-width:100%}
  .faq details ol{text-align:left;list-style-position:outside;padding-left:22px}
 }
 
-/* ===== Temporizador (azul, branco e vermelho) e botão do cupom ===== */
+/* ===== Barra do topo (azul, branco e vermelho) ===== */
 html{scroll-padding-top:80px}
 .timer{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;text-align:center;background:#0a2463;color:#fff;font-weight:700;font-size:1rem;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:5px solid transparent;border-image:repeating-linear-gradient(90deg,#fff 0 18px,#cc0505 18px 36px) 1}
 #tcaixas{display:inline-flex;align-items:center;gap:6px}
@@ -189,14 +189,26 @@ button.btn{border:0;cursor:pointer;font-family:inherit;-webkit-appearance:none;a
  .faq h2{font-size:1.65rem;letter-spacing:.04em;margin-bottom:28px}
  .faq h2::after{width:72px;height:4px;margin-top:14px}
 }
+
+/* ===== Fundo azul das perguntas frequentes até o rodapé (cores dos EUA) ===== */
+.duv{background:var(--azul);color:#fff;padding-top:0}
+.duv .wrap{border-top:1px solid rgba(255,255,255,.22);padding-top:56px}
+.duv h2{color:#fff;font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px}
+.duv h2::after{content:"";display:block;width:96px;height:5px;margin:16px auto 0;border-radius:3px;background:linear-gradient(90deg,#fff 0 33.3%,#cc0505 33.3% 66.6%,#fff 66.6% 100%)}
+.btn.escuro{background:#fff;color:var(--azul);border:3px solid #cc0505}
+footer{background:var(--azul)}
+@media(max-width:800px){.duv .wrap{padding-top:40px}.duv h2::after{width:72px;height:4px;margin-top:12px}}
+
+/* ===== Perguntas + "Ainda com dúvidas?" como um bloco só; rodapé com a faixa azul e listra do topo ===== */
+.faq{padding-bottom:40px}
+.duv{padding-top:0;padding-bottom:56px}
+.duv .wrap{border-top:0;padding-top:0}
+footer{background:var(--azul);color:#fff;border-top:5px solid transparent;border-image:repeating-linear-gradient(90deg,#fff 0 18px,#cc0505 18px 36px) 1;padding:32px 20px;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+@media(max-width:800px){.faq{padding-bottom:28px}.duv{padding-bottom:40px}footer{padding:26px 16px}}
 </style>
 </head>
 <body>
-<div class="timer" id="tbar" role="timer">
- <span id="tantes">Black Friday: você tem</span>
- <span id="tcaixas"><span class="tbox"><b id="th">01</b><small>h</small></span><span class="tsep">:</span><span class="tbox"><b id="tm">00</b><small>min</small></span><span class="tsep">:</span><span class="tbox"><b id="ts">00</b><small>seg</small></span></span>
- <span id="tdepois">para finalizar sua compra com o cupom BLACK50</span>
-</div>
+<div class="timer" id="tbar">Aproveite a Black Friday e compre seu curso de inglês!</div>
 
 <section class="hero">
  <div class="wrap grid">
@@ -227,6 +239,17 @@ button.btn{border:0;cursor:pointer;font-family:inherit;-webkit-appearance:none;a
  </div>
 </section>
 
+<section class="sobre2">
+ <div class="wrap grid">
+  <div>
+   <h2>Conheça melhor quem criou o conteúdo</h2>
+   <h3>Lily Leandro</h3>
+   <p>A Professora Liliana é uma especialista no ensino de Língua Inglesa e Novas Tecnologias, com mais de 15 anos de experiência e certificação nacional e internacional pela Bridge TEFL, no Colorado, Denver, EUA. Em sua própria empresa, ela oferece aulas particulares personalizadas, adaptadas para atender às necessidades únicas de cada aluno, proporcionando uma experiência de aprendizado enriquecedora e de alta qualidade. Junte-se a ela nessa jornada de descoberta e crescimento pessoal, e abra as portas para um mundo de oportunidades através da língua inglesa!</p>
+  </div>
+  <div class="moldura"><img src="professora.jpg" alt="Professora Lily Leandro, Cambridge International Teacher" style="width:100%"></div>
+ </div>
+</section>
+
 <section class="bonus center">
  <div class="wrap">
   <h2><span>Bônus: ao comprar o curso hoje você garante 50% de desconto!!</span></h2>
@@ -238,11 +261,9 @@ button.btn{border:0;cursor:pointer;font-family:inherit;-webkit-appearance:none;a
    <div class="cardp">
     <svg viewBox="0 0 90 90" fill="none" stroke="#141436" stroke-width="3.5" stroke-linejoin="round"><rect x="16" y="38" width="58" height="42" fill="#3b44b7"/><rect x="10" y="28" width="70" height="14" fill="#fff"/><path d="M45 28v52M45 28C36 8 18 14 28 26M45 28C54 8 72 14 62 26"/></svg>
     <p class="t">POR APENAS<br>R$ 197!!</p>
-    <p class="a">COM O CUPOM <b>BLACK50</b></p>
    </div>
   </div>
-  <p class="naoesq">Não esqueça de clicar no botão abaixo pra pegar o cupom e adicioná-lo no carrinho</p>
-  <button type="button" class="btn verde" id="copiar" aria-live="polite">Copiar cupom BLACK50</button>
+  <a class="btn" href="https://pay.hotmart.com/R102532602M?off=rphmguvv&hotfeature=51">Comprar agora</a>
  </div>
 </section>
 
@@ -272,22 +293,13 @@ button.btn{border:0;cursor:pointer;font-family:inherit;-webkit-appearance:none;a
 <section class="faq">
  <div class="wrap">
   <h2>Perguntas <b>frequentes</b></h2>
-  <details><summary>Para quem é esse produto?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Qualquer pessoa que queira iniciar a aprender inglês.</p></details>
-  <details><summary>Como funciona o 'Prazo de Garantia'?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>O Prazo de Garantia é o período que você tem para pedir o reembolso integral do valor pago pela sua compra, caso o produto não seja satisfatório.</p></details>
-  <details><summary>O que é e como funciona o Certificado de Conclusão digital?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Alguns cursos online oferecem um certificado digital de conclusão. Alunos podem emitir esse certificado ao final do curso ou entrando em contato com o Autor ou Autora. Esses certificados podem ser compartilhados em redes sociais como o LinkedIn e inseridos em informações curriculares.</p></details>
-  <details><summary>Como acessar o produto?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Você receberá o acesso por email. O conteúdo será acessado ou baixado através de um computador, celular, tablet ou outro dispositivo digital. Você também pode acessar o produto comprado nesta página:</p><ol><li>Faça login na Hotmart clicando em 'Entrar'</li><li>Acesse o menu lateral, clique em 'Minha conta'</li><li>Clique em 'Minhas compras' e lá estarão todos os produtos que você já comprou!</li></ol></details>
-  <details><summary>Como faço para comprar?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Para comprar este curso, clique no botão “Comprar agora”. Lembre-se de que nem todos os cursos estarão sempre disponíveis para compra. É possível que o produtor esteja preparando uma nova turma ainda sem inscrições abertas.</p></details>
- </div>
-</section>
-
-<section class="sobre2">
- <div class="wrap grid">
-  <div>
-   <h2>Conheça melhor quem criou o conteúdo</h2>
-   <h3>Lily Leandro</h3>
-   <p>A Professora Liliana é uma especialista no ensino de Língua Inglesa e Novas Tecnologias, com mais de 15 anos de experiência e certificação nacional e internacional pela Bridge TEFL, no Colorado, Denver, EUA. Em sua própria empresa, ela oferece aulas particulares personalizadas, adaptadas para atender às necessidades únicas de cada aluno, proporcionando uma experiência de aprendizado enriquecedora e de alta qualidade. Junte-se a ela nessa jornada de descoberta e crescimento pessoal, e abra as portas para um mundo de oportunidades através da língua inglesa!</p>
-  </div>
-  <div class="moldura"><img src="professora.jpg" alt="Professora Lily Leandro, Cambridge International Teacher" style="width:100%"></div>
+<details><summary>Para quem é o Combo 3 em 1?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>É ideal para quem está começando do zero absoluto ou para quem já tentou estudar inglês antes, travou na gramática e quer finalmente entender os tempos verbais e montar diálogos reais para viagens, trabalho ou dia a dia.</p></details>
+  <details><summary>Como e quando recebo o acesso ao curso e ao e-book?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>O acesso é imediato e 100% online. Assim que o pagamento for confirmado (na hora pelo Pix ou Cartão de Crédito), você receberá um e-mail automático da Hotmart com o seu login e senha para acessar as aulas e baixar o e-book pelo celular, tablet ou computador.</p></details>
+  <details><summary>Por quanto tempo terei acesso ao conteúdo?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Você terá acesso completo aos 2 cursos e ao e-book por [TEMPO DE ACESSO], podendo assistir às aulas quantas vezes quiser e no seu próprio ritmo.</p></details>
+  <details><summary>O curso oferece Certificado de Conclusão?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Sim! Ao concluir as aulas na plataforma, você poderá emitir gratuitamente o seu certificado digital de conclusão assinado pela Professora Lily Leandro (que é certificada internacionalmente pela Bridge TEFL), válido para complementar seu currículo e perfil no LinkedIn.</p></details>
+  <details><summary>E se eu comprar e achar que o curso não é para mim?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>O seu risco é zero. Você tem 7 dias de garantia incondicional a partir da data da compra. Se por qualquer motivo você não gostar das aulas ou do material, basta solicitar o reembolso dentro da própria plataforma da Hotmart e devolveremos 100% do seu dinheiro, sem perguntas e sem burocracia.</p></details>
+  <details><summary>Quais são as formas de pagamento?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Você pode pagar à vista no Pix, Boleto ou Cartão de Crédito (com liberação imediata no Pix e Cartão), ou parcelar em até 12x de R$ 19,66 no cartão de crédito.</p></details>
+  <details><summary>Ainda tenho dúvidas, como falo com vocês?<svg viewBox="0 0 24 14" fill="none" stroke="#9aa3c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Clique no botão do WhatsApp logo abaixo para falar diretamente com a nossa equipe de atendimento antes de finalizar a sua inscrição.</p></details>
  </div>
 </section>
 
@@ -304,35 +316,6 @@ button.btn{border:0;cursor:pointer;font-family:inherit;-webkit-appearance:none;a
  <a href="/politica-de-privacidade.html">Política de Privacidade</a> · <a href="/termos-de-uso.html">Termos de Uso</a>
 </footer>
 
-<script>
-(function(){
- var fim=Date.now()+60*60*1000,h=document.getElementById('th'),m=document.getElementById('tm'),s=document.getElementById('ts'),t;
- function p(n){return n<10?'0'+n:''+n}
- function tick(){
-  var r=Math.max(0,Math.round((fim-Date.now())/1000));
-  h.textContent=p(Math.floor(r/3600));m.textContent=p(Math.floor((r%3600)/60));s.textContent=p(r%60);
-  if(r<=0){
-   clearInterval(t);
-   document.getElementById('tcaixas').style.display='none';
-   document.getElementById('tdepois').style.display='none';
-   document.getElementById('tantes').textContent='O cronômetro acabou, mas o cupom BLACK50 continua valendo enquanto a promoção de Black Friday estiver ativa.';
-  }
- }
- tick();t=setInterval(tick,1000);
-
- var b=document.getElementById('copiar'),orig=b.textContent;
- function ok(){b.textContent='Código copiado!';setTimeout(function(){b.textContent=orig},2500)}
- function fallback(){
-  var x=document.createElement('textarea');x.value='BLACK50';x.setAttribute('readonly','');
-  x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();
-  try{document.execCommand('copy');ok()}catch(e){b.textContent='Copie o código: BLACK50'}
-  document.body.removeChild(x);
- }
- b.addEventListener('click',function(){
-  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText('BLACK50').then(ok,fallback)}else{fallback()}
- });
-})();
-</script>
 <script>
 (function(){
  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
