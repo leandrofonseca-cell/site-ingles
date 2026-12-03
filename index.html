@@ -380,6 +380,14 @@ footer{padding-top:34px}
 .sobre .sobre-foto{max-width:720px}
 .sobre-img{background:none;border:0;border-radius:0;box-shadow:none}
 @media(max-width:800px){.sobre .sobre-foto{max-width:100%}}
+
+/* ===== Botão flutuante do WhatsApp (canto inferior direito, em toda a página) ===== */
+.wpp-flutuante{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);text-decoration:none;animation:pulso 2s ease-out infinite}
+.wpp-flutuante svg{width:34px;height:34px}
+.wpp-flutuante:hover{background:#1ebe5b;animation-play-state:paused}
+.wpp-flutuante:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+@media(max-width:800px){.wpp-flutuante{width:56px;height:56px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.wpp-flutuante svg{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.wpp-flutuante{animation:none}}
 </style>
 </head>
 <body>
@@ -461,7 +469,7 @@ footer{padding-top:34px}
    <span>Aproveite o conteúdo em qualquer dispositivo.</span>
   </div>
   <hr>
-  <p class="po">De <s>R$ 297,00</s> por apenas:</p>
+  <p class="po">De <s>R$ 397,00</s> por apenas:</p>
   <p class="pr">12x de R$ 10,03</p>
   <p class="pc"><i>(ou R$ 97,00 à vista no Pix ou Cartão)</i></p>
   <p class="pj">Parcelamento com juros: total de R$ 120,36.</p>
@@ -486,7 +494,7 @@ footer{padding-top:34px}
   <details><summary>Por quanto tempo terei acesso ao conteúdo?<svg viewBox="0 0 24 14" fill="none" stroke="#0f228d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Você terá acesso completo aos 2 cursos e ao e-book por tempo vitalício, podendo assistir às aulas quantas vezes quiser e no seu próprio ritmo.</p></details>
   <details><summary>O curso oferece Certificado de Conclusão?<svg viewBox="0 0 24 14" fill="none" stroke="#0f228d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Sim! Ao concluir as aulas na plataforma, você poderá emitir gratuitamente o seu certificado digital de conclusão assinado pela Professora Lily Leandro (que é certificada internacionalmente pela Bridge TEFL), válido para complementar seu currículo e perfil no LinkedIn.</p></details>
   <details><summary>E se eu comprar e achar que o curso não é para mim?<svg viewBox="0 0 24 14" fill="none" stroke="#0f228d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>O seu risco é zero. Você tem 7 dias de garantia incondicional a partir da data da compra. Se por qualquer motivo você não gostar das aulas ou do material, basta solicitar o reembolso dentro da própria plataforma da Hotmart e devolveremos 100% do seu dinheiro, sem perguntas e sem burocracia.</p></details>
-  <details><summary>Quais são as formas de pagamento?<svg viewBox="0 0 24 14" fill="none" stroke="#0f228d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Você pode pagar à vista no Pix, Boleto ou Cartão de Crédito (com liberação imediata no Pix e Cartão), ou parcelar em até 12x de R$ 19,66 no cartão de crédito.</p></details>
+  <details><summary>Quais são as formas de pagamento?<svg viewBox="0 0 24 14" fill="none" stroke="#0f228d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Você pode pagar à vista no Pix, Boleto ou Cartão de Crédito (com liberação imediata no Pix e Cartão), ou parcelar em até 12x de R$ 10,03 no cartão de crédito.</p></details>
   <details><summary>Ainda tenho dúvidas, como falo com vocês?<svg viewBox="0 0 24 14" fill="none" stroke="#0f228d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L22 2"/></svg></summary><p>Clique no botão do WhatsApp logo abaixo para falar diretamente com a nossa equipe de atendimento antes de finalizar a sua inscrição.</p></details>
  </div>
 </section>
@@ -505,6 +513,8 @@ footer{padding-top:34px}
  <!-- Crie estas duas páginas: o Google Ads costuma exigir política de privacidade -->
  <a href="/politica-de-privacidade.html">Política de Privacidade</a> · <a href="/termos-de-uso.html">Termos de Uso</a>
 </footer>
+<a class="wpp-flutuante" href="https://wa.me/message/TGMC2MQBYVOIC1" aria-label="Falar com a Teacher no WhatsApp" title="Fale com a Teacher no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 28l1.8-5.5 3.7 3.7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path transform="translate(8.5 8.5) scale(.62)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+
 
 
 <script>
